@@ -63,6 +63,14 @@ PROCEDURE getNotifications(patientID)   // patient clicks bell icon (Figure 8)
     END FOR
     RETURN list   // Notifications page then displays it
 END PROCEDURE
+
+PROCEDURE markAsRead(patientID)   // (Figure 8)
+    IF patientID is empty THEN
+        RETURN error "Missing patient"
+    END IF
+    Notification.markAsRead(patientID)   // set isRead = TRUE for this patient's unread notifications
+    RETURN success
+END PROCEDURE
 ```
 
 ## 6. Design Review
