@@ -50,5 +50,3 @@ END IF
 
 ## 6. Design Review
 
-
-END PROCEDURE
