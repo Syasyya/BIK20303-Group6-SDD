@@ -479,8 +479,8 @@ END PROCEDURE
     delete user
     RETURN "User deleted successfully"
 
-    ### 5.9 SettingsController
-
+   
+### 5.9 SettingsController
 ```text
 PROCEDURE getSettings()
     settings ← ClinicSettings.getSettings()
