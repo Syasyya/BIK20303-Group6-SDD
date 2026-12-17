@@ -20,51 +20,58 @@ Group: 6
 
 ### 5.7 SpecialtyController
 
+### 5.8 UserController
+
 ```text
-PROCEDURE addSpecialty(data)
-    IF data.name is empty THEN
-        RETURN "Specialty name is required"
+PROCEDURE addUser(data)
+    IF any required field is empty THEN
+        RETURN "Required fields must be completed"
     END IF
 
-    IF a specialty with data.name already exists THEN
-        RETURN "Specialty already exists"
+    IF a user with data.username already exists THEN
+        RETURN "Username already exists"
     END IF
 
-    save new MedicalSpecialty using data
-    RETURN "Specialty added successfully"
+    IF data.role is not "Admin" AND not "Doctor" AND not "Patient" THEN
+        RETURN "Invalid user role"
+    END IF
+
+    hash data.password and store it as passwordHash
+    save new User using data and passwordHash
+    RETURN "User added successfully"
 END PROCEDURE
 
 
-PROCEDURE updateSpecialty(id, data)
-    specialty ← find MedicalSpecialty by id
+PROCEDURE updateUser(id, data)
+    user ← find User by id
 
-    IF specialty does not exist THEN
-        RETURN "Specialty not found"
+    IF user does not exist THEN
+        RETURN "User not found"
     END IF
 
     IF data is invalid THEN
-        RETURN "Invalid specialty information"
+        RETURN "Invalid user information"
     END IF
 
-    update specialty using data
-    save specialty
-    RETURN "Specialty updated successfully"
+    update user using data
+    save user
+    RETURN "User updated successfully"
 END PROCEDURE
 
 
-PROCEDURE deleteSpecialty(id)
-    specialty ← find MedicalSpecialty by id
+PROCEDURE deleteUser(id)
+    user ← find User by id
 
-    IF specialty does not exist THEN
-        RETURN "Specialty not found"
+    IF user does not exist THEN
+        RETURN "User not found"
     END IF
 
-    IF a doctor still uses this specialty THEN
-        RETURN "Specialty is in use"
+    IF user is the Admin currently logged in THEN
+        RETURN "Cannot delete the logged-in Admin account"
     END IF
 
-    delete specialty
-    RETURN "Specialty deleted successfully"
+    delete user
+    RETURN "User deleted successfully"
 END PROCEDURE
 ```
 ## 6. Design Review
