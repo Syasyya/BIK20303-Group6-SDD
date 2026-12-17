@@ -21,6 +21,7 @@ Group: 6
 ## 5.4 ChatbotController
 
 ### `sendMessage(text)`
+
 Finds the doctors and free time slots for the dental concern of the patient. (Figure 7)
 
 ```text
@@ -28,24 +29,39 @@ Finds the doctors and free time slots for the dental concern of the patient. (Fi
 Chatbot.sendMessage(text)
 AILanguageService.processMessage(text)
 sanitizeText()
+
 keywordStatus = checkKeywords()
+
 IF keywordStatus is INVALID THEN
-  errorDetectKeyword()
-  sendErrorMessage("Cannot understand the concern. Please describe it again.")
-  displayErrorMessage()
+    errorDetectKeyword()
+    sendErrorMessage("Cannot understand the concern. Please describe it again.")
+    displayErrorMessage()
 ELSE
-  predictedKeywords()
-  rankedDoctors = Chatbot.checkAvailableDoctor()
-  IF rankedDoctors is empty THEN
-    displayErrorMessage("No doctor is available for this concern.")
-  ELSE
-    availableSlots = Chatbot.checkAvailableSlots()
-    sendRankedDoctorList(rankedDoctors)
-    displayRankedDoctorList()
-    sendAvailableSlots(availableSlots)
-    displayAvailableSlots()
-  END IF
+    predictedKeywords()
+    rankedDoctors = Chatbot.checkAvailableDoctor()
+
+    IF rankedDoctors is empty THEN
+        displayErrorMessage("No doctor is available for this concern.")
+    ELSE
+        availableSlots = Chatbot.checkAvailableSlots()
+        sendRankedDoctorList(rankedDoctors)
+        displayRankedDoctorList()
+        sendAvailableSlots(availableSlots)
+        displayAvailableSlots()
+    END IF
 END IF
+```
+
+### `openBooking(doctor)`
+
+Opens the booking page with the doctor and time slot that the patient selected. (Figure 7)
+
+```text
+// Patient selects a doctor and a time slot from the recommendation
+formBookingPage = Chatbot.getFormBookingPage(doctor)
+sendFormBookingPage(formBookingPage)
+displayFormBookingPage()
+```
 
 
 ## 6. Design Review
