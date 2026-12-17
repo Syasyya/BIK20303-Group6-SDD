@@ -32,6 +32,7 @@ END IF
 sendAppointmentRecords(appointments)
 displayAppointmentList(appointments)
 
+
 ### `updateAppointment(appointmentID, newStatus, newSlot, userID, role)`
 Checks and applies a Confirm, Cancel or Reschedule action. When an appointment is Cancelled, `activeSlotKey` is set to `NULL`, so the time slot is free again. The patient sees the new status on the Notifications page and on My Appointments. (Figure 6)
 
@@ -49,6 +50,7 @@ ELSE
   sendSuccessDetails(result.updatedAppointment)
   displayUpdatedAppointmentDetails()
 END IF
+
 
 
 ## 6. Design Review
