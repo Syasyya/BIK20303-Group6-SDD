@@ -18,33 +18,37 @@ Group: 6
 
 ## 5. PDL Pseudocode
 
+## 5.4 ChatbotController
+
+### `sendMessage(text)`
+Finds the doctors and free time slots for the dental concern of the patient. (Figure 7)
+
+```text
+// Patient enters a dental concern in the chatbot
+Chatbot.sendMessage(text)
+AILanguageService.processMessage(text)
+sanitizeText()
+keywordStatus = checkKeywords()
+IF keywordStatus is INVALID THEN
+  errorDetectKeyword()
+  sendErrorMessage("Cannot understand the concern. Please describe it again.")
+  displayErrorMessage()
+ELSE
+  predictedKeywords()
+  rankedDoctors = Chatbot.checkAvailableDoctor()
+  IF rankedDoctors is empty THEN
+    displayErrorMessage("No doctor is available for this concern.")
+  ELSE
+    availableSlots = Chatbot.checkAvailableSlots()
+    sendRankedDoctorList(rankedDoctors)
+    displayRankedDoctorList()
+    sendAvailableSlots(availableSlots)
+    displayAvailableSlots()
+  END IF
+END IF
+
+
 ## 6. Design Review
 
-## PDL: Appointment Booking Module
-
-PROCEDURE BookAppointment(patientID, doctorID, date, time)
-
-    IF patientID is empty THEN
-        DISPLAY "Please select a patient"
-        RETURN
-    END IF
-
-    IF doctorID is empty THEN
-        DISPLAY "Please select a doctor"
-        RETURN
-    END IF
-
-    IF date or time is empty THEN
-        DISPLAY "Please select appointment date and time"
-        RETURN
-    END IF
-
-    IF appointment slot is unavailable THEN
-        DISPLAY "Appointment slot unavailable"
-        RETURN
-    ELSE
-        SAVE appointment details
-        DISPLAY "Appointment booked successfully"
-    END IF
 
 END PROCEDURE
