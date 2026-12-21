@@ -485,4 +485,46 @@ PROCEDURE deleteUser(id)
 END PROCEDURE
 ```
 
+### 5.9 SettingController
+
+**Module Name:** SettingController
+
+**Description:**
+Allows the Admin to view and update system settings.
+
+#### PDL Pseudocode: Get Settings
+
+PROCEDURE getSettings()
+
+    settings = Setting.getSettings()
+
+    IF settings does not exist THEN
+        DISPLAY "Settings not found"
+        RETURN failure
+    END IF
+
+    displaySettings(settings)
+
+    RETURN success
+
+END PROCEDURE
+
+
+#### PDL Pseudocode: Update Settings
+
+PROCEDURE updateSettings(data)
+
+    IF data is invalid THEN
+        DISPLAY "Invalid settings information"
+        RETURN failure
+    END IF
+
+    Setting.updateSettings(data)
+
+    DISPLAY "Settings updated successfully"
+
+    RETURN success
+
+END PROCEDURE
+
 ## 6. Design Review
