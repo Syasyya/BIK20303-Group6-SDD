@@ -30,38 +30,40 @@ appointments, schedules, and patient bookings.
 
 ## 3. Main System Modules
 
-The system consists of the following modules:
+The system consists of the following nine modules:
 
 1. **AuthController**
    - Handles user login and logout.
-   - Manages user authentication and access.
+   - Manages authentication and user access.
 
-2. **AppointmentController**
-   - Allows patients to book appointments.
-   - Manages appointment confirmation, cancellation,
+2. **AppointmentController: Book Appointment**
+   - Displays available appointment slots.
+   - Allows patients to book dental appointments.
+
+3. **AppointmentController: Manage Appointment**
+   - Allows users to view appointments.
+   - Handles appointment confirmation, cancellation,
      and rescheduling.
 
-3. **ChatbotController**
-   - Helps patients find suitable doctors based
-     on their dental concerns.
+4. **ChatbotController**
+   - Recommends suitable doctors based on dental concerns.
    - Displays available appointment slots.
 
-4. **NotificationService**
-   - Sends appointment status notifications.
+5. **NotificationService**
+   - Sends appointment notifications.
    - Generates appointment reminders.
 
-5. **DoctorController**
-   - Manages doctor information.
-   - Manages doctor schedules and specialties.
+6. **DoctorController**
+   - Manages doctor information and schedules.
 
-6. **SpecialtyController**
+7. **SpecialtyController**
    - Manages dental specialty information.
 
-7. **UserController**
+8. **UserController**
    - Manages user accounts and roles.
 
-8. **SettingController**
-   - Manages system settings.
+9. **SettingController**
+   - Allows administrators to view and update system settings.
 
 ## 4. Repository Structure
 
